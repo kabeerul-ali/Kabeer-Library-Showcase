@@ -1,124 +1,124 @@
-# 📚 Kabeer Library
+<div align="center">
+  <img src="library/brand.svg" width="84" alt="Kabeer Library logo" />
+  <h1>Kabeer Library</h1>
+  <p><strong>Digital reading platform · MERN Stack · Premium access</strong></p>
+  <p>Read. Explore. Learn.</p>
+  <p><a href="https://kabeerlibrary.netlify.app/"><strong>Explore the live application</strong></a> · <a href="docs/SYSTEM-ARCHITECTURE.md">Architecture</a> · <a href="#product-gallery">Product gallery</a></p>
+  <img src="https://img.shields.io/badge/React-Frontend-149eca?logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/Node.js-Backend-339933?logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Express-REST_API-333333?logo=express" alt="Express" />
+  <img src="https://img.shields.io/badge/MongoDB-Database-47a248?logo=mongodb&logoColor=white" alt="MongoDB" />
+</div>
 
-> A MERN Stack-powered digital library where readers can explore free books and unlock lifetime premium reading access.
+## Overview
 
-<p align="center">
-  <a href="https://kabeerlibrary.netlify.app/"><strong>🌐 Visit Live Website</strong></a>
-</p>
+Kabeer Library is a full-stack digital library designed for structured online learning. Visitors can explore free books without an account, while registered readers can unlock premium content through a one-time purchase. The platform combines a responsive reading experience with content administration, authentication, payments and visitor analytics.
 
-Kabeer Library is an online reading platform built with the MERN stack. Visitors can read free books without creating an account, while registered users can purchase premium access for a **one-time payment of ₹199** and read premium books for a lifetime.
+This is a public engineering showcase. Application source code is maintained privately.
 
-This repository is a **public project showcase**. The original application source code is maintained separately in a private repository and is intentionally not included here.
+## Product gallery
 
-## ✨ Highlights
+Actual screenshots from the project, retained from existing repository media. Some show earlier UI versions.
 
-- **Free online reading** — visitors can read available free books without signing in.
-- **Premium reading** — premium content is available to logged-in users with premium access.
-- **One-time lifetime plan** — premium access is priced at ₹199, with no recurring subscription.
-- **Online-only reading** — books are read on the website; PDF downloading is not provided.
-- **Email OTP verification** — Nodemailer is used to send OTPs for email verification.
-- **Secure payment flow** — Razorpay is integrated for online premium payments.
-- **User account management** — users can update their profile details and password.
-- **Discount coupons** — administrators can create and manage discount coupons.
-- **Admin control panel** — administrators manage books, access, coupons and platform content.
-- **Analytics dashboard** — administrators can review visitor and user statistics, including total visitors, unique visitors, returning/previous visitors and premium users, with time-based reporting.
+### Desktop catalogue and discovery
 
-## 👥 User Experience
+![Desktop catalogue with search and categories](library/books%20as.PNG)
 
-### Visitors and free readers
+![Book collection and navigation](library/books.PNG)
 
-1. Open the live website.
-2. Browse the library.
-3. Open and read books marked as free.
-4. No account is required for free reading.
+### Responsive mobile experience
 
-### Premium readers
+<table>
+<tr><td align="center"><strong>Mobile catalogue</strong></td><td align="center"><strong>Mobile navigation</strong></td></tr>
+<tr><td><img src="library/phone%20new.PNG" width="320" alt="Mobile book catalogue"/></td><td><img src="library/phone%20sidebaar.PNG" width="320" alt="Mobile sidebar"/></td></tr>
+</table>
 
-1. Register or log in to an account.
-2. Complete email verification using the OTP sent by email.
-3. Choose premium access.
-4. Apply an eligible discount coupon, if available.
-5. Complete the one-time payment through Razorpay.
-6. Access premium books for a lifetime.
-7. Read books online on the platform.
+<details>
+<summary><strong>Authentication and welcome experience</strong></summary>
 
-> Premium access is a lifetime entitlement after successful purchase; it is not a monthly or yearly recurring plan.
+### Sign in
 
-## 🛠️ Admin Capabilities
+![Login screen](library/login.PNG)
 
-The administrator has broad control over the library platform, including:
+### Welcome screen
 
-- Add/upload books.
-- Edit existing book information and content.
-- Delete books.
-- Organize books into free and premium access categories.
-- Manage library content and premium access.
-- Create and manage discount coupons.
-- Manage users and platform-level settings.
-- View platform analytics and visitor statistics.
+![Library welcome screen](library/start%20animation.PNG)
 
-### Analytics and reporting
+</details>
 
-The admin dashboard provides platform-level insights such as:
+## Core capabilities
 
-- Total visitors.
-- Unique visitors.
-- Returning / previous visitors.
-- Premium user count.
-- Daily, weekly, monthly and overall statistics.
-
-## ⚙️ Technology Stack
-
-| Layer / Purpose | Technology |
+| Audience | Features |
 | --- | --- |
-| Frontend | React.js |
-| Backend | Node.js |
-| API framework | Express.js |
-| Database | MongoDB |
-| Payment integration | Razorpay |
-| Email OTP delivery | Nodemailer |
+| Guest | Published catalogue, category filters, search and free online reading |
+| Registered reader | Email OTP verification, sign in and password recovery |
+| Premium reader | One-time premium purchase, eligible discount coupons and restricted book access |
+| Administrator | Book, section, topic and content management; user access, coupons and visitor analytics |
 
-## 🔐 Authentication, Payments & Access
+The documented product model is lifetime premium access, previously listed at ₹199; current checkout pricing is determined by the application configuration. Books are read online rather than downloaded as PDFs.
 
-- Free books can be read without login.
-- Login is required for premium access.
-- Email OTP verification is used as part of account verification.
-- Razorpay handles online premium payments.
-- Premium plan: **₹199 one-time payment for lifetime access**.
-- Premium books are available for online reading only; PDF download is not offered.
+## System architecture
 
-## 🖼️ Media & Screenshots
-
-Project screenshots, walkthrough images, GIFs and demo videos will be added to the `library/` folder.
-
-Suggested media structure:
-
-```text
-library/
-├── screenshots/
-├── demo-videos/
-└── walkthroughs/
+```mermaid
+flowchart LR
+  U[Reader / Admin] --> F[React + Vite]
+  F --> C[Public session cache]
+  F --> A[Express REST API]
+  A --> M[(MongoDB)]
+  A --> P[Razorpay]
+  A --> E[Nodemailer SMTP]
 ```
 
-The folders above are suggestions; add media whenever it is ready. You can reference images in this README using relative paths, for example:
+The application organizes reading material into books, sections, topics and content blocks. A combined reader endpoint assembles the complete published hierarchy, preserving topic navigation and full-book search.
 
-```md
-![Library home page](library/screenshots/home-page.png)
-```
+## Performance engineering
 
-## 🌐 Live Demo
+| Optimization | Implementation |
+| --- | --- |
+| Reader API | Combined book, sections, topics and content response |
+| Database access | Bulk queries instead of per-topic content requests |
+| Catalogue | Up to 100 books per page; in-flight request coalescing |
+| Repeat public reads | Session cache with 60-second expiry and bounded entries |
+| Reader navigation | No additional content fetch for loaded topics |
+| Diagnostics | Development-only request counts, status and latency |
+| Branding | Dynamic page titles and lightweight route-specific SVG icons |
 
-**[Open Kabeer Library](https://kabeerlibrary.netlify.app/)**
+**Illustrative request reduction:** A book with five sections and 25 topics previously required 32 reader requests; the combined endpoint requires one, a theoretical 96.9% reduction. Valid cached public reads can require zero reader requests. These figures exclude authentication and analytics and are not measured production benchmarks.
 
-## 📌 About This Repository
+Premium content is not persisted in the browser cache. Public cache freshness is bounded by expiry; immediate cross-device invalidation is not implemented.
 
-This repository exists to document and showcase the Kabeer Library project publicly. It contains project information and media only—not the private application's source code, environment variables, API keys, payment secrets, user data or deployment credentials.
+## Technology stack
 
-The live application and its private source repository are maintained separately.
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React, Vite, React Router, Axios, CSS |
+| Backend | Node.js, Express, REST APIs |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcrypt, email OTP |
+| Integrations | Razorpay, Nodemailer |
+| Security controls | Helmet, CORS, rate limiting, server-side access checks |
+| Deployment | Netlify frontend; separate backend and database |
+
+## Engineering documentation
+
+- [Project overview](docs/PROJECT-OVERVIEW.md)
+- [System architecture](docs/SYSTEM-ARCHITECTURE.md)
+- [Conceptual database design](docs/DATABASE-DESIGN.md)
+- [API architecture](docs/API-ARCHITECTURE.md)
+- [Performance optimization](docs/PERFORMANCE-OPTIMIZATION.md)
+- [Security and privacy](docs/SECURITY.md)
+- [User workflows](docs/USER-WORKFLOWS.md)
+
+## Project status and limitations
+
+The optimization and branding changes have been merged into the application source main branch. Production deployment and automated regression tests have not been independently verified. The gallery documents existing public UI screenshots; authenticated admin, reader and payment screenshots and video walkthroughs are not yet included.
+
+## Developer
+
+**Kabeerul Ali** · MERN Stack Developer
+
+[GitHub](https://github.com/kabeerul-ali) · [Portfolio](https://my-portfolio-kabeer.netlify.app/) · [Live application](https://kabeerlibrary.netlify.app/)
 
 ---
 
-<p align="center">
-  <strong>Kabeer Library</strong><br />
-  Read. Explore. Learn.
-</p>
+This repository contains documentation and project media only. Private source, credentials, payment secrets and user records are intentionally excluded.
